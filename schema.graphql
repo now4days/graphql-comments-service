@@ -1,0 +1,35 @@
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+type Query {
+  posts: [Post!]!
+  post(id: ID!): Post
+}
+
+type Mutation {
+  createPost(title: String!, content: String!, allowComments: Boolean!): Post!
+  createComment(postId: ID!, content: String!, parentId: ID): Comment!
+}
+
+type Subscription {
+  commentAdded(postId: ID!): Comment!
+}
+
+type Post {
+  id: ID!
+  title: String!
+  content: String!
+  allowComments: Boolean!
+  comments: [Comment!]!
+}
+
+type Comment {
+  id: ID!
+  content: String!
+  postId: ID!
+  parentId: ID
+  replies: [Comment!]!
+}
